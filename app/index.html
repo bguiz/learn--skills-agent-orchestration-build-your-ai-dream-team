@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Pulse</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer>
+    async function loadProjects() {
+      const state = document.querySelector(".dashboard-state");
+      const grid = document.querySelector(".project-grid");
+      const count = document.querySelector("#project-count");
+      const requiredFields = ["name", "owner", "status", "recentActivity", "priority", "summary"];
+
+      state.textContent = "Loading projects…";
+
+      function element(tag, className, text) {
+        const node = document.createElement(tag);
+        node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function badge(className, attribute, value) {
+        const node = element("span", className, value);
+        node.setAttribute(attribute, value.trim().toLowerCase().replace(/\s+/g, "-"));
+        return node;
+      }
+
+      function detail(label, value, isPriority = false) {
+        const item = element("div", "detail");
+        const term = element("dt", "detail-label", label);
+        const description = element("dd", "detail-value");
+        if (isPriority) {
+          description.append(badge("priority-badge", "data-priority", value));
+        } else {
+          description.textContent = value;
+        }
+        item.append(term, description);
+        return item;
+      }
+
+      function projectCard(project) {
+        const card = element("article", "project-card");
+        const top = element("div", "card-top");
+        const name = element("h3", "project-name", project.name);
+        top.append(name, badge("status-badge", "data-status", project.status));
+
+        const summary = element("p", "project-summary", project.summary);
+        const details = element("dl", "card-details");
+        details.append(detail("Owner", project.owner), detail("Priority", project.priority, true));
+
+        const activity = element("p", "activity");
+        const activityLabel = document.createElement("strong");
+        activityLabel.textContent = "Recent activity: ";
+        activity.append(activityLabel, document.createTextNode(project.recentActivity));
+        card.append(top, summary, details, activity);
+        return card;
+      }
+
+      try {
+        const response = await fetch("project-data.json");
+        if (!response.ok) throw new Error("The project data could not be loaded.");
+
+        let data;
+        try {
+          data = await response.json();
+        } catch {
+          throw new Error("The project data is not valid JSON.");
+        }
+
+        if (!data || !Array.isArray(data.projects)) {
+          throw new Error("Invalid project data: expected a projects array.");
+        }
+
+        for (const [index, project] of data.projects.entries()) {
+          const invalidFields = requiredFields.filter(
+            field => !project || typeof project[field] !== "string" || !project[field].trim()
+          );
+          if (invalidFields.length) {
+            throw new Error(`Invalid project data: project ${index + 1} has missing or invalid fields: ${invalidFields.join(", ")}.`);
+          }
+        }
+
+        count.hidden = false;
+        count.className = "project-count";
+        count.textContent = `${data.projects.length} ${data.projects.length === 1 ? "project" : "projects"}`;
+        if (!data.projects.length) {
+          state.textContent = "No projects to show yet.";
+          return;
+        }
+
+        const cards = document.createDocumentFragment();
+        data.projects.forEach(project => cards.append(projectCard(project)));
+        grid.append(cards);
+        state.textContent = "";
+      } catch (error) {
+        state.textContent = error instanceof Error && error.message !== "Failed to fetch"
+          ? error.message
+          : "Unable to load project data. Please try again later.";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadProjects);
+  </script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="dashboard-header">
+      <p class="eyebrow">A shared view of our work</p>
+      <h1>Project Pulse</h1>
+      <p class="intro">See what’s moving, who’s leading, and where attention is needed.</p>
+    </header>
+
+    <section class="projects-section" aria-labelledby="projects-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="projects-heading">Projects</h2>
+          <p class="section-description">A snapshot of current work and recent progress.</p>
+        </div>
+        <p id="project-count" hidden></p>
+      </div>
+      <p class="dashboard-state" role="status" aria-live="polite"></p>
+      <noscript><p class="dashboard-state">JavaScript is required to display projects.</p></noscript>
+      <div class="project-grid"></div>
+    </section>
+  </main>
+</body>
+</html>

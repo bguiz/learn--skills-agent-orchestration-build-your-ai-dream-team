@@ -1,0 +1,317 @@
+/* Project Pulse: a quiet workspace for seeing what needs attention. */
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172b35;
+  background: #f3f6f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 0;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 90% 0%, #dcece3 0%, transparent 36rem),
+    #f3f6f3;
+  line-height: 1.5;
+}
+
+::selection {
+  color: #fff;
+  background: #175c49;
+}
+
+:focus-visible {
+  outline: 3px solid #a34a15;
+  outline-offset: 3px;
+}
+
+.dashboard {
+  width: min(100% - 3rem, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 6vw, 5rem) 5rem;
+}
+
+.dashboard-header {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  border: 1px solid #204b42;
+  border-radius: 1.5rem;
+  color: #fff;
+  background: #153f36;
+  box-shadow: 0 18px 40px rgb(22 57 47 / 14%);
+}
+
+.dashboard-header::after {
+  position: absolute;
+  right: -5rem;
+  bottom: -11rem;
+  width: 23rem;
+  height: 23rem;
+  border: 1px solid rgb(205 234 209 / 22%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3rem rgb(205 234 209 / 5%), 0 0 0 6rem rgb(205 234 209 / 4%);
+  content: "";
+  pointer-events: none;
+}
+
+.dashboard-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  margin: 0 0 0.8rem;
+  color: #b7dfc7;
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+.project-name {
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+}
+
+.intro {
+  max-width: 38rem;
+  margin: 1rem 0 0;
+  color: #e2eee7;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.dashboard-meta {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1.75rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgb(223 242 228 / 30%);
+  border-radius: 0.625rem;
+  color: #edf7f0;
+  background: rgb(255 255 255 / 8%);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.projects-section {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #19372e;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+.section-description {
+  margin: 0.4rem 0 0;
+  color: #4a6059;
+}
+
+.project-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #cbd9d0;
+  border-radius: 999px;
+  color: #36584b;
+  background: #e8f0ea;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.dashboard-state {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #cbd9d0;
+  border-radius: 0.875rem;
+  color: #304b40;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-state:empty {
+  display: none;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.project-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid #dce6df;
+  border-radius: 1.125rem;
+  background: #fff;
+  box-shadow: 0 4px 8px rgb(24 52 39 / 3%), 0 14px 32px rgb(24 52 39 / 6%);
+  overflow-wrap: anywhere;
+}
+
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-name {
+  min-width: 0;
+  margin: 0;
+  color: #18382e;
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.project-summary {
+  margin: 0.75rem 0 1.5rem;
+  color: #4b6058;
+  line-height: 1.6;
+}
+
+.status-badge,
+.priority-badge {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid #cbdcd2;
+  border-radius: 999px;
+  color: #28523f;
+  background: #eaf3ec;
+  font-size: 0.75rem;
+  font-weight: 750;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.status-badge::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.priority-badge {
+  border-color: #e7d4be;
+  color: #754414;
+  background: #fbf2e7;
+}
+
+/* Optional emphasis; unrecognized values retain the legible defaults above. */
+.status-badge:is([data-status="blocked"], [data-status="at risk"], [data-status="at-risk"]) {
+  border-color: #eacac2;
+  color: #913b2f;
+  background: #fdf0ed;
+}
+
+.priority-badge:is([data-priority="high"], [data-priority="urgent"], [data-priority="critical"]) {
+  border-color: #eacac2;
+  color: #913b2f;
+  background: #fdf0ed;
+}
+
+.card-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 1rem;
+  margin: auto 0 0;
+  padding: 1.1rem 0;
+  border-top: 1px solid #e6ede8;
+}
+
+.detail {
+  min-width: 0;
+}
+
+.detail-label {
+  display: block;
+  margin: 0 0 0.3rem;
+  color: #536b60;
+  font-size: 0.6875rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.detail-value {
+  display: block;
+  margin: 0;
+  color: #233d32;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.activity {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid #e6ede8;
+  color: #4b6058;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 30rem) {
+  .dashboard {
+    width: min(100% - 2rem, 76rem);
+    padding-block: 1rem 3rem;
+  }
+
+  .dashboard-header {
+    border-radius: 1.125rem;
+  }
+
+  .project-card {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

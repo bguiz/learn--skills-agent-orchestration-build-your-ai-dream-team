@@ -1,0 +1,36 @@
+{
+  "projects": [
+    {
+      "name": "Community Hub",
+      "owner": "Maya Chen",
+      "status": "On track",
+      "recentActivity": "Contributor onboarding guide published.",
+      "priority": "High",
+      "summary": "Make it easier for new contributors to find their place and get involved."
+    },
+    {
+      "name": "Accessibility Refresh",
+      "owner": "Jordan Lee",
+      "status": "At risk",
+      "recentActivity": "Keyboard navigation review identified a few remaining issues.",
+      "priority": "High",
+      "summary": "Improve the experience for everyone across our core workflows."
+    },
+    {
+      "name": "Insights Dashboard",
+      "owner": "Amara Patel",
+      "status": "On track",
+      "recentActivity": "The first set of reporting prototypes is ready for feedback.",
+      "priority": "Medium",
+      "summary": "Bring useful project signals together in one approachable view."
+    },
+    {
+      "name": "Documentation Garden",
+      "owner": "Alex Rivera",
+      "status": "Blocked",
+      "recentActivity": "Waiting for the new publishing workflow to be approved.",
+      "priority": "Low",
+      "summary": "Keep guides accurate, discoverable, and welcoming to contributors."
+    }
+  ]
+}
